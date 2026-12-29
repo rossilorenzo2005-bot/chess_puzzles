@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#161512">
- <link rel="apple-touch-icon" href="icon_app.png">
- <link rel="icon" type="image/png" href="icon_app.png"> 
+  <link rel="apple-touch-icon" sizes="180x180" href="icon_app.png">
+  <link rel="icon" type="image/png" href="icon_app.png">
   <meta name="apple-mobile-web-app-title" content="Scacchi">
 
   <title>Scacchi — Allenamento tattico e lezioni</title>
@@ -15,9 +15,9 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Chess.js per validazione mosse legali -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 
@@ -82,7 +82,7 @@
     .board-wrapper {
       position: relative;
       width: 100%;
-      max-width: min(94vw, 54vh);
+      max-width: min(96vw, 56dvh, 480px);
       aspect-ratio: 1 / 1;
       margin: 0 auto;
       touch-action: none;
@@ -90,13 +90,13 @@
 
     @media (min-width: 640px) {
       .board-wrapper {
-        max-width: min(82vw, 64vh, 580px);
+        max-width: min(88vw, 64dvh, 580px);
       }
     }
 
     @media (min-width: 1024px) {
       .board-wrapper {
-        max-width: min(56vw, 80vh, 660px);
+        max-width: min(60vw, 80dvh, 680px);
       }
     }
 
@@ -271,7 +271,7 @@
     .btn-primary {
       background-color: #81b64c;
       color: #ffffff;
-      min-height: 44px;
+      min-height: 40px;
       box-shadow: 0 3px 0 #5d8c31;
       transition: background-color 0.12s ease, transform 0.1s ease;
     }
@@ -282,12 +282,18 @@
     .btn-secondary {
       background-color: #3d3935;
       color: #e8e6e3;
-      min-height: 44px;
+      min-height: 40px;
       box-shadow: 0 3px 0 #262421;
       transition: background-color 0.12s ease, transform 0.1s ease;
     }
     .btn-secondary:hover { background-color: #4a4540; }
     .btn-secondary:active { transform: translateY(2px); box-shadow: 0 1px 0 #262421; }
+
+    @media (min-width: 1024px) {
+      .btn-primary, .btn-secondary {
+        min-height: 44px;
+      }
+    }
 
     .nav-btn.active {
       background-color: #312e2b;
@@ -310,8 +316,9 @@
   <!-- ==================== SIDEBAR (Tablet Landscape / Desktop) ==================== -->
   <aside class="hidden lg:flex flex-col w-60 bg-[#211f1d] border-r border-[#33302c] shrink-0">
     <div class="p-5 flex items-center gap-3 border-b border-[#33302c]">
-      <div class="w-10 h-10 rounded-xl bg-[#81b64c] flex items-center justify-center shadow-md shrink-0">
-        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+      <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shrink-0 bg-[#81b64c] flex items-center justify-center">
+        <img src="icon_app.png" alt="Logo Scacchi" class="w-full h-full object-cover rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <svg class="w-6 h-6 text-white hidden" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19 22H5v-2h14v2M17.16 8.26A8.04 8.04 0 0 0 19 3h-2l-1 1-1-1h-2l-1 1-1-1H9L8 4 7 3H5c0 2 .7 3.84 1.84 5.26L6 10l2 2v2l-1 4h10l-1-4v-2l2-2-.84-1.74Z"/>
         </svg>
       </div>
@@ -356,10 +363,11 @@
   <main class="flex-1 flex flex-col overflow-hidden bg-[#262421] min-h-0">
 
     <!-- Header mobile / tablet portrait -->
-    <header class="lg:hidden safe-top safe-x flex items-center justify-between px-4 pb-2.5 bg-[#211f1d] border-b border-[#33302c] shrink-0">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-[#81b64c] flex items-center justify-center shrink-0">
-          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+    <header class="lg:hidden safe-top safe-x flex items-center justify-between px-3 pb-2 bg-[#211f1d] border-b border-[#33302c] shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg overflow-hidden shrink-0 bg-[#81b64c] flex items-center justify-center">
+          <img src="icon_app.png" alt="Logo Scacchi" class="w-full h-full object-cover rounded-lg" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg class="w-4 h-4 text-white hidden" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19 22H5v-2h14v2M17.16 8.26A8.04 8.04 0 0 0 19 3h-2l-1 1-1-1h-2l-1 1-1-1H9L8 4 7 3H5c0 2 .7 3.84 1.84 5.26L6 10l2 2v2l-1 4h10l-1-4v-2l2-2-.84-1.74Z"/>
           </svg>
         </div>
@@ -368,245 +376,283 @@
           <div class="text-[10px] text-[#81b64c] truncate">Allenamento tattico e lezioni</div>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-xs font-bold shrink-0">
-        <span id="mobile-rating" class="px-2 py-1 rounded-md bg-[#312e2b] text-[#81b64c]">800</span>
-        <span id="mobile-streak" class="px-2 py-1 rounded-md bg-[#312e2b] text-amber-400">0</span>
+      <div class="flex items-center gap-1.5 text-xs font-bold shrink-0">
+        <span id="mobile-rating" class="px-2 py-0.5 rounded-md bg-[#312e2b] text-[#81b64c]">800</span>
+        <span id="mobile-streak" class="px-2 py-0.5 rounded-md bg-[#312e2b] text-amber-400">0</span>
       </div>
     </header>
 
     <!-- Contenitore viste -->
-    <div class="flex-1 overflow-y-auto flex flex-col min-h-0">
+    <div class="flex-1 overflow-hidden flex flex-col min-h-0">
 
       <!-- ========= 1. HOME ========= -->
-      <section id="section-home" class="flex-1 p-4 sm:p-6 md:p-8 lg:p-10 max-w-5xl w-full mx-auto flex flex-col justify-center">
-        <div class="mb-6">
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">Scacchi</h1>
-          <p class="text-neutral-400 text-sm sm:text-base max-w-2xl">Allenamento tattico e lezioni graduali per migliorare calcolo, visione di gioco e finali.</p>
+      <section id="section-home" class="flex-1 p-3 sm:p-5 lg:p-8 max-w-5xl w-full mx-auto flex flex-col justify-center gap-3 min-h-0">
+        <div>
+          <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-0.5">Scacchi</h1>
+          <p class="text-neutral-400 text-xs sm:text-sm max-w-2xl">Allenamento tattico e lezioni graduali per migliorare calcolo, visione di gioco e finali.</p>
         </div>
 
         <!-- Statistiche -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <div class="bg-[#312e2b] rounded-2xl p-4 border border-[#3d3935]">
-            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Rating</div>
-            <div id="stat-rating" class="text-2xl font-extrabold text-[#81b64c]">800</div>
+        <div class="grid grid-cols-4 gap-2">
+          <div class="bg-[#312e2b] rounded-xl p-2.5 sm:p-3.5 border border-[#3d3935]">
+            <div class="text-[9px] sm:text-[11px] font-semibold text-neutral-400 uppercase tracking-wider truncate">Rating</div>
+            <div id="stat-rating" class="text-base sm:text-2xl font-extrabold text-[#81b64c]">800</div>
           </div>
-          <div class="bg-[#312e2b] rounded-2xl p-4 border border-[#3d3935]">
-            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Record Streak</div>
-            <div id="stat-best-streak" class="text-2xl font-extrabold text-amber-400">0</div>
+          <div class="bg-[#312e2b] rounded-xl p-2.5 sm:p-3.5 border border-[#3d3935]">
+            <div class="text-[9px] sm:text-[11px] font-semibold text-neutral-400 uppercase tracking-wider truncate">Streak</div>
+            <div id="stat-best-streak" class="text-base sm:text-2xl font-extrabold text-amber-400">0</div>
           </div>
-          <div class="bg-[#312e2b] rounded-2xl p-4 border border-[#3d3935]">
-            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Risolti</div>
-            <div id="stat-solved" class="text-2xl font-extrabold text-white">0</div>
+          <div class="bg-[#312e2b] rounded-xl p-2.5 sm:p-3.5 border border-[#3d3935]">
+            <div class="text-[9px] sm:text-[11px] font-semibold text-neutral-400 uppercase tracking-wider truncate">Risolti</div>
+            <div id="stat-solved" class="text-base sm:text-2xl font-extrabold text-white">0</div>
           </div>
-          <div class="bg-[#312e2b] rounded-2xl p-4 border border-[#3d3935]">
-            <div class="text-[11px] font-semibold text-neutral-400 uppercase tracking-wider mb-1">Learn</div>
-            <div id="stat-lessons" class="text-2xl font-extrabold text-sky-400">0/20</div>
+          <div class="bg-[#312e2b] rounded-xl p-2.5 sm:p-3.5 border border-[#3d3935]">
+            <div class="text-[9px] sm:text-[11px] font-semibold text-neutral-400 uppercase tracking-wider truncate">Learn</div>
+            <div id="stat-lessons" class="text-base sm:text-2xl font-extrabold text-sky-400">0/20</div>
           </div>
         </div>
 
         <!-- 4 Riquadri principali -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6">
-          <button id="home-btn-adaptive" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-[#81b64c] rounded-2xl p-5 transition shadow-lg flex items-start gap-4 active:scale-[0.99]">
-            <div class="w-12 h-12 rounded-2xl bg-[#81b64c] flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+          <button id="home-btn-adaptive" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-[#81b64c] rounded-2xl p-3.5 sm:p-4 transition shadow-lg flex items-center sm:items-start gap-3 active:scale-[0.99]">
+            <div class="w-10 h-10 rounded-xl bg-[#81b64c] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div class="min-w-0">
-              <h2 class="text-lg font-bold text-white mb-0.5">Puzzle Adattivo</h2>
-              <p class="text-xs sm:text-sm text-neutral-400">Nuovi puzzle online da Lichess con fallback locale verificato e difficoltà progressiva.</p>
+              <h2 class="text-sm sm:text-base font-bold text-white leading-tight">Puzzle Adattivo</h2>
+              <p class="text-[11px] sm:text-xs text-neutral-400 leading-snug mt-0.5">Puzzle online da Lichess con fallback locale e difficoltà progressiva.</p>
             </div>
           </button>
 
-          <button id="home-btn-learn" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-sky-400 rounded-2xl p-5 transition shadow-lg flex items-start gap-4 active:scale-[0.99]">
-            <div class="w-12 h-12 rounded-2xl bg-sky-500 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <button id="home-btn-learn" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-sky-400 rounded-2xl p-3.5 sm:p-4 transition shadow-lg flex items-center sm:items-start gap-3 active:scale-[0.99]">
+            <div class="w-10 h-10 rounded-xl bg-sky-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </div>
             <div class="min-w-0">
-              <h2 class="text-lg font-bold text-white mb-0.5">Percorso Learn</h2>
-              <p class="text-xs sm:text-sm text-neutral-400">6 moduli graduali e 20 lezioni interattive con freccia guida e progressi salvati.</p>
+              <h2 class="text-sm sm:text-base font-bold text-white leading-tight">Percorso Learn</h2>
+              <p class="text-[11px] sm:text-xs text-neutral-400 leading-snug mt-0.5">6 moduli graduali e 20 lezioni interattive con freccia guida.</p>
             </div>
           </button>
 
-          <button id="home-btn-survival" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-amber-400 rounded-2xl p-5 transition shadow-lg flex items-start gap-4 active:scale-[0.99]">
-            <div class="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+          <button id="home-btn-survival" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-amber-400 rounded-2xl p-3.5 sm:p-4 transition shadow-lg flex items-center sm:items-start gap-3 active:scale-[0.99]">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
             </div>
             <div class="min-w-0">
-              <h2 class="text-lg font-bold text-white mb-0.5">Sopravvivenza 3 Vite</h2>
-              <p class="text-xs sm:text-sm text-neutral-400">Risolvi quanti più puzzle consecutivi riesci prima di esaurire le 3 vite.</p>
+              <h2 class="text-sm sm:text-base font-bold text-white leading-tight">Sopravvivenza 3 Vite</h2>
+              <p class="text-[11px] sm:text-xs text-neutral-400 leading-snug mt-0.5">Risolvi più puzzle consecutivi possibili con 3 vite.</p>
             </div>
           </button>
 
-          <button id="home-btn-themes" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-purple-400 rounded-2xl p-5 transition shadow-lg flex items-start gap-4 active:scale-[0.99]">
-            <div class="w-12 h-12 rounded-2xl bg-purple-500 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <button id="home-btn-themes" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-purple-400 rounded-2xl p-3.5 sm:p-4 transition shadow-lg flex items-center sm:items-start gap-3 active:scale-[0.99]">
+            <div class="w-10 h-10 rounded-xl bg-purple-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
             </div>
             <div class="min-w-0">
-              <h2 class="text-lg font-bold text-white mb-0.5">Allenamento per Tema</h2>
-              <p class="text-xs sm:text-sm text-neutral-400">Esercitati su Matto in 1, Forchetta, Inchiodatura, Corridoio, Matto in 2 e Finali.</p>
+              <h2 class="text-sm sm:text-base font-bold text-white leading-tight">Allenamento per Tema</h2>
+              <p class="text-[11px] sm:text-xs text-neutral-400 leading-snug mt-0.5">Matto in 1, Forchetta, Inchiodatura, Corridoio e Finali.</p>
             </div>
           </button>
         </div>
       </section>
 
-      <!-- ========= 2. PUZZLE (Scacchiera condivisa con modalità Lezione) ========= -->
-      <section id="section-puzzle" class="hidden flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-start lg:justify-center gap-3 lg:gap-6 p-3 sm:p-4 lg:p-6 overflow-y-auto lg:overflow-hidden min-h-0">
+      <!-- ========= 2. PUZZLE & SCACCHIERA CONDIVISA CON LEARN ========= -->
+      <section id="section-puzzle" class="hidden flex-1 flex flex-col items-center justify-center p-2 sm:p-3 lg:p-5 gap-2 lg:gap-5 overflow-hidden min-h-0">
 
-        <!-- Colonna scacchiera -->
-        <div class="w-full lg:flex-1 flex flex-col items-center justify-center shrink-0">
-          <!-- Barra superiore turno -->
-          <div class="w-full max-w-[min(94vw,54vh)] sm:max-w-[min(82vw,64vh,580px)] lg:max-w-[min(56vw,80vh,660px)] flex items-center justify-between mb-2 px-1 gap-2">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#312e2b] border border-[#45413c] shadow-sm">
-              <span id="turn-dot" class="w-3.5 h-3.5 rounded-full bg-white border-2 border-neutral-800 shrink-0"></span>
-              <span id="turn-text" class="text-xs sm:text-sm font-extrabold text-white">Muove il Bianco</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span id="source-badge" class="hidden px-2 py-1 rounded-md bg-sky-500/15 text-[10px] sm:text-xs font-bold text-sky-400">Locale</span>
-              <button id="btn-flip" type="button" title="Capovolgi scacchiera" class="p-2 rounded-lg bg-[#312e2b] hover:bg-[#3d3935] text-neutral-300 hover:text-white transition min-h-[36px] min-w-[36px] flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-              </button>
-              <span id="mode-badge" class="px-2 py-1 rounded-md bg-[#312e2b] text-[10px] sm:text-xs font-bold text-[#81b64c] uppercase">Puzzle</span>
-            </div>
-          </div>
-
-          <div class="board-wrapper">
-            <div id="chessboard" class="board-grid"></div>
-            <svg id="arrow-overlay" class="arrow-overlay" viewBox="0 0 100 100">
-              <defs>
-                <marker id="arrowhead-yellow" markerWidth="3.2" markerHeight="3.2" refX="2.1" refY="1.6" orient="auto">
-                  <polygon points="0 0, 3.2 1.6, 0 3.2" fill="rgba(250, 185, 25, 0.95)" />
-                </marker>
-                <marker id="arrowhead-green" markerWidth="3.2" markerHeight="3.2" refX="2.1" refY="1.6" orient="auto">
-                  <polygon points="0 0, 3.2 1.6, 0 3.2" fill="rgba(129, 182, 76, 0.95)" />
-                </marker>
-              </defs>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Pannello destro / inferiore -->
-        <div class="w-full lg:w-[370px] xl:w-[400px] bg-[#312e2b] rounded-2xl border border-[#3d3935] flex flex-col overflow-hidden shrink-0 shadow-xl mb-2 lg:mb-0">
-          <!-- Pannello Puzzle -->
-          <div id="panel-puzzle" class="flex flex-col h-full">
-            <div class="p-3.5 sm:p-4 border-b border-[#3d3935] bg-[#2a2724]">
-              <div class="grid grid-cols-3 gap-1 bg-[#211f1d] p-1 rounded-xl mb-3">
-                <button type="button" data-submode="adaptive" class="submode-btn py-1.5 px-2 rounded-lg text-xs font-bold transition">Adattivo</button>
-                <button type="button" data-submode="theme" class="submode-btn py-1.5 px-2 rounded-lg text-xs font-bold transition">Per Tema</button>
-                <button type="button" data-submode="survival" class="submode-btn py-1.5 px-2 rounded-lg text-xs font-bold transition">3 Vite</button>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div id="puzzle-title" class="text-sm sm:text-base font-extrabold text-white truncate">Puzzle</div>
-                  <div id="puzzle-meta" class="text-xs text-neutral-400 truncate">—</div>
-                </div>
-                <div class="text-right shrink-0">
-                  <div id="survival-lives" class="hidden text-sm tracking-widest">❤️❤️❤️</div>
-                  <div id="rating-delta" class="hidden px-2 py-0.5 rounded-md text-xs font-extrabold"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex-1 p-3.5 sm:p-4 flex flex-col justify-between gap-3 overflow-y-auto">
-              <div>
-                <div id="puzzle-status-box" class="rounded-xl p-3.5 bg-[#262421] border border-[#3d3935] mb-3">
-                  <div id="puzzle-status-title" class="font-bold text-white text-sm mb-0.5">Trova la mossa migliore</div>
-                  <div id="puzzle-status-desc" class="text-xs text-neutral-400 leading-relaxed">Trascina un pezzo o tocca per selezionare e muovere.</div>
-                </div>
-                <div class="hidden sm:block rounded-xl p-3 bg-[#262421] border border-[#3d3935]">
-                  <div class="text-[10px] font-bold text-neutral-400 uppercase tracking-wider mb-1">Mosse</div>
-                  <div id="move-history" class="text-xs font-mono text-neutral-200 flex flex-wrap gap-x-2 gap-y-1 min-h-[18px]">—</div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2">
-                <button id="btn-hint" type="button" class="btn-secondary px-2 py-2 rounded-xl font-bold text-xs sm:text-sm">Suggerimento</button>
-                <button id="btn-retry" type="button" class="btn-secondary px-2 py-2 rounded-xl font-bold text-xs sm:text-sm">Riprova</button>
-                <button id="btn-next" type="button" class="btn-primary px-2 py-2 rounded-xl font-bold text-xs sm:text-sm">Prossimo →</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pannello Lezione Learn -->
-          <div id="panel-learn" class="hidden flex flex-col h-full">
-            <div class="p-3.5 sm:p-4 border-b border-[#3d3935] bg-[#2a2724] flex items-center justify-between gap-2">
-              <button id="btn-back-learn" type="button" class="px-3 py-1.5 rounded-lg bg-[#3d3935] hover:bg-[#49443f] text-xs font-bold text-white transition">← Moduli</button>
-              <span id="learn-module-badge" class="text-xs font-bold text-sky-400 uppercase tracking-wider">Modulo 1</span>
-            </div>
-
-            <div class="flex-1 p-4 flex flex-col justify-between gap-3 overflow-y-auto">
-              <div>
-                <h2 id="learn-title" class="text-base sm:text-lg font-extrabold text-white mb-1.5">Titolo Lezione</h2>
-                <p id="learn-text" class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-3">Spiegazione della lezione.</p>
-                <div id="learn-status-box" class="rounded-xl p-3 bg-[#262421] border border-[#3d3935]">
-                  <div id="learn-status-title" class="font-bold text-white text-sm mb-0.5">Mettilo in pratica</div>
-                  <div id="learn-status-desc" class="text-xs text-neutral-400">Esegui la mossa corretta sulla scacchiera.</div>
-                </div>
-              </div>
-
-              <div class="space-y-2">
-                <button id="btn-learn-arrow" type="button" class="btn-secondary w-full py-2 rounded-xl font-bold text-xs sm:text-sm">Mostra freccia guida</button>
-                <div class="grid grid-cols-2 gap-2">
-                  <button id="btn-learn-retry" type="button" class="btn-secondary py-2 rounded-xl font-bold text-xs sm:text-sm">Riprova</button>
-                  <button id="btn-learn-next" type="button" class="btn-primary py-2 rounded-xl font-bold text-xs sm:text-sm">Prossima →</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========= 3. LEARN ========= -->
-      <section id="section-learn" class="hidden flex-1 p-4 sm:p-6 md:p-8 lg:p-10 max-w-5xl w-full mx-auto">
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <!-- Step 1: Scelta modalità Puzzle -->
+        <div id="puzzle-picker" class="w-full max-w-3xl mx-auto p-3 flex flex-col justify-center gap-3">
           <div>
-            <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-1">Percorso Learn</h1>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight mb-0.5">Scegli modalità Puzzle</h1>
+            <p class="text-xs sm:text-sm text-neutral-400">Seleziona come vuoi allenarti prima di aprire la scacchiera.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
+            <button id="picker-btn-adaptive" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-[#81b64c] rounded-2xl p-3.5 sm:p-5 transition shadow-lg active:scale-[0.99] flex sm:flex-col items-center sm:items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#81b64c] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm sm:text-base font-extrabold text-white leading-tight">Adattivo</div>
+                <div class="text-xs text-neutral-400 mt-0.5">Difficoltà calibrata sul tuo rating attuale.</div>
+              </div>
+            </button>
+
+            <button id="picker-btn-theme" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-purple-400 rounded-2xl p-3.5 sm:p-5 transition shadow-lg active:scale-[0.99] flex sm:flex-col items-center sm:items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm sm:text-base font-extrabold text-white leading-tight">Per Tema</div>
+                <div class="text-xs text-neutral-400 mt-0.5">Scegli uno schema tattico specifico.</div>
+              </div>
+            </button>
+
+            <button id="picker-btn-survival" type="button" class="text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-amber-400 rounded-2xl p-3.5 sm:p-5 transition shadow-lg active:scale-[0.99] flex sm:flex-col items-center sm:items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm sm:text-base font-extrabold text-white leading-tight">3 Vite</div>
+                <div class="text-xs text-neutral-400 mt-0.5">Serie consecutiva con massimo 3 errori.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Workspace Scacchiera -->
+        <div id="puzzle-workspace" class="hidden w-full flex-1 flex flex-col lg:flex-row items-center lg:items-center justify-center gap-2 lg:gap-5 min-h-0">
+
+          <!-- Colonna scacchiera -->
+          <div class="w-full lg:flex-1 flex flex-col items-center justify-center shrink-0">
+            <!-- Barra superiore: solo turno (+ vite in 3 Vite, oppure ← Moduli in Learn) -->
+            <div class="w-full max-w-[min(96vw,56dvh,480px)] sm:max-w-[min(88vw,64dvh,580px)] lg:max-w-[min(60vw,80dvh,680px)] flex items-center justify-between mb-1.5 px-0.5 gap-2">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#312e2b] border border-[#45413c] shadow-sm shrink-0">
+                <span id="turn-dot" class="w-3 h-3 rounded-full bg-white border-2 border-neutral-800 shrink-0"></span>
+                <span id="turn-text" class="text-xs font-extrabold text-white">Muove il Bianco</span>
+              </div>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div id="survival-lives" class="hidden px-2 py-1 rounded-full bg-[#312e2b] border border-[#45413c] text-xs tracking-widest shrink-0">❤️❤️❤️</div>
+                <button id="btn-back-learn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#312e2b] hover:bg-[#3d3935] border border-[#45413c] text-xs font-bold text-white transition shrink-0">
+                  <span>← Moduli</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="board-wrapper">
+              <div id="chessboard" class="board-grid"></div>
+              <svg id="arrow-overlay" class="arrow-overlay" viewBox="0 0 100 100">
+                <defs>
+                  <marker id="arrowhead-yellow" markerWidth="3.2" markerHeight="3.2" refX="2.1" refY="1.6" orient="auto">
+                    <polygon points="0 0, 3.2 1.6, 0 3.2" fill="rgba(250, 185, 25, 0.95)" />
+                  </marker>
+                  <marker id="arrowhead-green" markerWidth="3.2" markerHeight="3.2" refX="2.1" refY="1.6" orient="auto">
+                    <polygon points="0 0, 3.2 1.6, 0 3.2" fill="rgba(129, 182, 76, 0.95)" />
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Pannello inferiore / laterale -->
+          <div class="w-full max-w-[min(96vw,56dvh,480px)] sm:max-w-[min(88vw,64dvh,580px)] lg:max-w-none lg:w-[360px] xl:w-[390px] bg-[#312e2b] rounded-2xl border border-[#3d3935] flex flex-col overflow-hidden shrink-0 shadow-xl">
+
+            <!-- Pannello Puzzle: solo pop-up richiudibile + 3 pulsanti -->
+            <div id="panel-puzzle" class="flex flex-col p-2.5 sm:p-3 justify-center">
+              <div id="puzzle-popup" class="hidden w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#262421] border border-[#45413c] flex items-start justify-between gap-2 shadow-lg animate-pop">
+                <div class="flex-1 min-w-0">
+                  <div id="puzzle-popup-title" class="text-xs font-extrabold text-white leading-tight break-words"></div>
+                  <div id="puzzle-popup-desc" class="text-[11px] sm:text-xs text-neutral-300 leading-snug break-words mt-0.5"></div>
+                </div>
+                <button id="btn-close-popup" type="button" aria-label="Chiudi avviso" class="shrink-0 w-5 h-5 rounded-md bg-[#3d3935] hover:bg-[#4a4540] text-neutral-300 hover:text-white flex items-center justify-center text-xs font-bold leading-none transition">×</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="btn-hint" type="button" class="btn-secondary px-1.5 py-2 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap">Suggerimento</button>
+                <button id="btn-retry" type="button" class="btn-secondary px-1.5 py-2 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap">Riprova</button>
+                <button id="btn-next" type="button" class="btn-primary px-1.5 py-2 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap">Prossimo →</button>
+              </div>
+            </div>
+
+            <!-- Pannello Lezione Learn: compatto con pop-up + 3 pulsanti -->
+            <div id="panel-learn" class="hidden flex flex-col p-2.5 sm:p-3 justify-center">
+              <div id="learn-popup" class="w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#262421] border border-[#45413c] flex items-start justify-between gap-2 shadow-lg animate-pop">
+                <div class="flex-1 min-w-0">
+                  <div id="learn-popup-title" class="text-xs font-extrabold text-white leading-tight truncate">Titolo Lezione</div>
+                  <div id="learn-popup-text" class="text-[11px] sm:text-xs text-neutral-300 leading-snug break-words mt-0.5">Spiegazione della lezione.</div>
+                </div>
+                <button id="btn-close-learn-popup" type="button" aria-label="Chiudi avviso" class="shrink-0 w-5 h-5 rounded-md bg-[#3d3935] hover:bg-[#4a4540] text-neutral-300 hover:text-white flex items-center justify-center text-xs font-bold leading-none transition">×</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="btn-learn-arrow" type="button" class="btn-secondary px-1.5 py-2 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap">Freccia</button>
+                <button id="btn-learn-retry" type="button" class="btn-secondary px-1.5 py-2 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap">Riprova</button>
+                <button id="btn-learn-next" type="button" class="btn-primary px-1.5 py-2 rounded-xl font-bold text-[11px] sm:text-sm whitespace-nowrap">Prossima →</button>
+              </div>
+            </div>
+
+            <!-- Pannello Lezione Learn: compatto con pop-up + 3 pulsanti -->
+            <div id="panel-learn" class="hidden flex flex-col p-2.5 sm:p-3 justify-center">
+              <div id="learn-popup" class="w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#262421] border border-[#45413c] flex items-start justify-between gap-2 shadow-lg animate-pop">
+                <div class="flex-1 min-w-0">
+                  <div id="learn-popup-title" class="text-xs font-extrabold text-white leading-tight truncate">Titolo Lezione</div>
+                  <div id="learn-popup-text" class="text-[11px] sm:text-xs text-neutral-300 leading-snug break-words mt-0.5">Spiegazione della lezione.</div>
+                </div>
+                <button id="btn-close-learn-popup" type="button" aria-label="Chiudi avviso" class="shrink-0 w-5 h-5 rounded-md bg-[#3d3935] hover:bg-[#4a4540] text-neutral-300 hover:text-white flex items-center justify-center text-xs font-bold leading-none transition">×</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="btn-learn-arrow" type="button" class="btn-secondary px-2 py-1.5 rounded-xl font-bold text-xs sm:text-sm">Freccia</button>
+                <button id="btn-learn-retry" type="button" class="btn-secondary px-2 py-1.5 rounded-xl font-bold text-xs sm:text-sm">Riprova</button>
+                <button id="btn-learn-next" type="button" class="btn-primary px-2 py-1.5 rounded-xl font-bold text-xs sm:text-sm">Prossima →</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========= 3. LEARN (2-step compatto, senza scorrimento) ========= -->
+      <section id="section-learn" class="hidden flex-1 p-3 sm:p-5 lg:p-8 max-w-5xl w-full mx-auto flex flex-col justify-center gap-3 min-h-0">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">Percorso Learn</h1>
             <p class="text-neutral-400 text-xs sm:text-sm">6 moduli graduali con 20 lezioni interattive.</p>
           </div>
-          <div class="bg-[#312e2b] px-4 py-3 rounded-xl border border-[#3d3935] w-full sm:w-64 shrink-0">
-            <div class="flex items-center justify-between text-xs font-bold text-white mb-1.5">
+          <div class="bg-[#312e2b] px-3 py-2 rounded-xl border border-[#3d3935] w-full sm:w-60 shrink-0">
+            <div class="flex items-center justify-between text-xs font-bold text-white mb-1">
               <span>Progresso</span>
               <span id="learn-progress-text" class="text-[#81b64c]">0/20 (0%)</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-[#1d1b19] overflow-hidden">
+            <div class="w-full h-1.5 rounded-full bg-[#1d1b19] overflow-hidden">
               <div id="learn-progress-bar" class="h-full bg-[#81b64c] rounded-full transition-all duration-300" style="width:0%"></div>
             </div>
           </div>
         </div>
 
-        <div id="learn-container" class="space-y-4 pb-4"></div>
+        <!-- Step 1: Griglia compatta 2x3 dei 6 moduli -->
+        <div id="learn-modules-grid" class="grid grid-cols-2 gap-2.5 sm:gap-3"></div>
 
-        <div class="pt-2 pb-8 flex justify-end">
-          <button id="btn-open-reset" type="button" class="text-xs font-semibold text-neutral-400 hover:text-red-400 underline underline-offset-4 transition min-h-[44px] px-2">
+        <!-- Step 2: Vista singola delle lezioni del modulo selezionato -->
+        <div id="learn-lessons-view" class="hidden bg-[#312e2b] rounded-2xl border border-[#3d3935] overflow-hidden shadow-xl">
+          <div class="p-3 bg-[#2a2724] border-b border-[#3d3935] flex items-center justify-between gap-2">
+            <button id="btn-learn-back-modules" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#3d3935] hover:bg-[#49443f] text-xs font-bold text-white transition shrink-0">← Moduli</button>
+            <div class="min-w-0 flex-1 text-center">
+              <h2 id="learn-active-module-title" class="text-xs sm:text-base font-extrabold text-white truncate">Modulo</h2>
+            </div>
+            <span id="learn-active-module-count" class="px-2 py-0.5 rounded-full bg-[#1d1b19] text-xs font-bold text-[#81b64c] shrink-0">0/4</span>
+          </div>
+          <div id="learn-active-lessons-list" class="p-2 flex flex-col gap-2"></div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="btn-open-reset" type="button" class="text-xs font-semibold text-neutral-400 hover:text-red-400 underline underline-offset-4 transition px-2 py-1">
             Azzera progressi
           </button>
         </div>
       </section>
 
       <!-- ========= 4. TEMI ========= -->
-      <section id="section-themes" class="hidden flex-1 p-4 sm:p-6 md:p-8 lg:p-10 max-w-5xl w-full mx-auto">
-        <div class="mb-6">
-          <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight mb-1">Temi Tattici</h1>
-          <p class="text-neutral-400 text-xs sm:text-sm">Scegli una scheda per allenarti subito su quello specifico schema tattico.</p>
+      <section id="section-themes" class="hidden flex-1 p-3 sm:p-5 lg:p-8 max-w-5xl w-full mx-auto flex flex-col justify-center gap-3 min-h-0">
+        <div>
+          <h1 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">Temi Tattici</h1>
+          <p class="text-neutral-400 text-xs sm:text-sm">Scegli una scheda per allenarti subito su quello specifico schema.</p>
         </div>
-        <div id="themes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-8"></div>
+        <div id="themes-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
       </section>
 
     </div>
 
     <!-- Bottom bar mobile / tablet portrait -->
-    <nav class="lg:hidden safe-bottom safe-x grid grid-cols-4 bg-[#211f1d] border-t border-[#33302c] shrink-0 px-2 pt-1.5">
-      <button type="button" data-section="home" class="nav-btn-mob active flex flex-col items-center justify-center gap-0.5 min-h-[48px] text-[11px] font-semibold text-neutral-400">
+    <nav class="lg:hidden safe-bottom safe-x grid grid-cols-4 bg-[#211f1d] border-t border-[#33302c] shrink-0 px-2 pt-1">
+      <button type="button" data-section="home" class="nav-btn-mob active flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold text-neutral-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
         Home
       </button>
-      <button type="button" data-section="puzzle" class="nav-btn-mob flex flex-col items-center justify-center gap-0.5 min-h-[48px] text-[11px] font-semibold text-neutral-400">
+      <button type="button" data-section="puzzle" class="nav-btn-mob flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold text-neutral-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         Puzzle
       </button>
-      <button type="button" data-section="learn" class="nav-btn-mob flex flex-col items-center justify-center gap-0.5 min-h-[48px] text-[11px] font-semibold text-neutral-400">
+      <button type="button" data-section="learn" class="nav-btn-mob flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold text-neutral-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
         Learn
       </button>
-      <button type="button" data-section="themes" class="nav-btn-mob flex flex-col items-center justify-center gap-0.5 min-h-[48px] text-[11px] font-semibold text-neutral-400">
+      <button type="button" data-section="themes" class="nav-btn-mob flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[10px] font-semibold text-neutral-400">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
         Temi
       </button>
@@ -651,7 +697,7 @@
       };
 
       /* =====================================================================
-         2. TEMI TATTICI & DATABASE PUZZLE LOCALE
+         2. TEMI TATTICI & DATABASE PUZZLE LOCALE (22 puzzle verificati)
       ===================================================================== */
       const THEME_CATALOG = [
         { name: 'Matto in 1', desc: 'Chiudi la partita con una singola mossa decisiva.', color: 'bg-emerald-500' },
@@ -689,7 +735,7 @@
       ];
 
       /* =====================================================================
-         3. PERCORSO LEARN (6 Moduli, 20 Lezioni)
+         3. PERCORSO LEARN (6 Moduli, 20 Lezioni progressive)
       ===================================================================== */
       const LEARN_MODULES = [
         {
@@ -774,7 +820,8 @@
       let seenSet = new Set(userState.seenPuzzleIds || []);
 
       let currentSection = 'home';
-      let playMode = 'puzzle'; // 'puzzle' | 'learn'
+      let playMode = 'puzzle';      // 'puzzle' | 'learn'
+      let puzzleStage = 'picker';   // 'picker' | 'board'
       let puzzleSubMode = 'adaptive'; // 'adaptive' | 'theme' | 'survival'
       let activeTheme = 'Matto in 1';
       let survivalLives = 3;
@@ -792,6 +839,8 @@
       let hintLevel = 0;
 
       let currentLesson = null;
+      let currentLessonModId = 1;
+      let selectedLearnModuleId = null;
       let lessonSolved = false;
 
       let isAnimating = false;
@@ -848,7 +897,7 @@
       }
 
       /* =====================================================================
-         5. NAVIGAZIONE CENTRALIZZATA: showSection(sectionId)
+         5. NAVIGAZIONE CENTRALIZZATA
       ===================================================================== */
       function showSection(sectionId) {
         clearPendingTimers();
@@ -860,7 +909,6 @@
           if (el) el.classList.toggle('hidden', id !== sectionId);
         });
 
-        // Aggiorna classe active su sidebar e bottom bar
         document.querySelectorAll('.nav-btn, .nav-btn-mob').forEach(function (btn) {
           const btnSec = btn.getAttribute('data-section');
           const isActive = btnSec === sectionId || (sectionId === 'puzzle' && playMode === 'learn' && btnSec === 'learn');
@@ -872,16 +920,31 @@
         } else if (sectionId === 'themes') {
           renderThemes();
         } else if (sectionId === 'puzzle') {
+          const picker = document.getElementById('puzzle-picker');
+          const workspace = document.getElementById('puzzle-workspace');
           const puzzlePanel = document.getElementById('panel-puzzle');
           const learnPanel = document.getElementById('panel-learn');
-          if (puzzlePanel) puzzlePanel.classList.toggle('hidden', playMode !== 'puzzle');
-          if (learnPanel) learnPanel.classList.toggle('hidden', playMode !== 'learn');
+          const backLearnBtn = document.getElementById('btn-back-learn');
+          const livesEl = document.getElementById('survival-lives');
 
-          updateSubmodeUI();
-          if (playMode === 'puzzle' && !currentPuzzle) {
-            loadNextPuzzle();
-          } else {
-            renderBoard();
+          const showPicker = playMode === 'puzzle' && puzzleStage === 'picker';
+          if (picker) picker.classList.toggle('hidden', !showPicker);
+          if (workspace) workspace.classList.toggle('hidden', showPicker);
+
+          if (!showPicker) {
+            if (puzzlePanel) puzzlePanel.classList.toggle('hidden', playMode !== 'puzzle');
+            if (learnPanel) learnPanel.classList.toggle('hidden', playMode !== 'learn');
+            if (backLearnBtn) backLearnBtn.classList.toggle('hidden', playMode !== 'learn');
+            if (livesEl) {
+              const showLives = playMode === 'puzzle' && puzzleSubMode === 'survival';
+              livesEl.classList.toggle('hidden', !showLives);
+              livesEl.textContent = '❤️'.repeat(Math.max(0, survivalLives)) + '🖤'.repeat(Math.max(0, 3 - survivalLives));
+            }
+            if (playMode === 'puzzle' && !currentPuzzle) {
+              loadNextPuzzle();
+            } else {
+              renderBoard();
+            }
           }
         }
       }
@@ -889,6 +952,11 @@
       /* =====================================================================
          6. UI HELPERS
       ===================================================================== */
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      }
+
       function updateStatsUI() {
         const totalLessons = LEARN_MODULES.reduce(function (sum, m) { return sum + m.lessons.length; }, 0);
         const done = userState.completedLessons.length;
@@ -908,11 +976,6 @@
         if (bar) bar.style.width = pct + '%';
       }
 
-      function setText(id, val) {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(val);
-      }
-
       function showToast(msg) {
         const el = document.getElementById('toast');
         if (!el) return;
@@ -922,33 +985,12 @@
         window._toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2400);
       }
 
-      function setSourceBadge(isOnline) {
-        const badge = document.getElementById('source-badge');
-        if (!badge) return;
-        badge.classList.remove('hidden');
-        if (isOnline) {
-          badge.className = 'px-2 py-1 rounded-md bg-sky-500/15 text-[10px] sm:text-xs font-bold text-sky-400';
-          badge.textContent = 'Online • Lichess';
-        } else {
-          badge.className = 'px-2 py-1 rounded-md bg-amber-500/15 text-[10px] sm:text-xs font-bold text-amber-400';
-          badge.textContent = 'Locale';
-        }
-      }
-
-      function updateSubmodeUI() {
-        document.querySelectorAll('.submode-btn').forEach(function (btn) {
-          const active = btn.getAttribute('data-submode') === puzzleSubMode;
-          btn.className = 'submode-btn py-1.5 px-2 rounded-lg text-xs font-bold transition ' +
-            (active ? 'bg-[#81b64c] text-white' : 'text-neutral-400 hover:text-white');
-        });
+      function updateLivesUI() {
         const livesEl = document.getElementById('survival-lives');
-        if (livesEl) {
-          livesEl.classList.toggle('hidden', puzzleSubMode !== 'survival');
-          livesEl.textContent = '❤️'.repeat(Math.max(0, survivalLives)) + '🖤'.repeat(Math.max(0, 3 - survivalLives));
-        }
-        setText('mode-badge', playMode === 'learn' ? 'Learn' : (puzzleSubMode === 'survival' ? '3 Vite' : 'Puzzle'));
-        const srcBadge = document.getElementById('source-badge');
-        if (srcBadge) srcBadge.classList.toggle('hidden', playMode !== 'puzzle');
+        if (!livesEl) return;
+        const showLives = playMode === 'puzzle' && puzzleSubMode === 'survival';
+        livesEl.classList.toggle('hidden', !showLives);
+        livesEl.textContent = '❤️'.repeat(Math.max(0, survivalLives)) + '🖤'.repeat(Math.max(0, 3 - survivalLives));
       }
 
       /* =====================================================================
@@ -964,7 +1006,7 @@
         if (!chessAvailable() || !game) {
           boardEl.innerHTML = '<div class="col-span-8 row-span-8 flex flex-col items-center justify-center p-6 text-center bg-[#262421]">' +
             '<div class="text-sm font-bold text-amber-400 mb-2">Motore scacchistico non disponibile</div>' +
-            '<div class="text-xs text-neutral-400">Verifica la connessione per caricare chess.js. Le sezioni Home, Learn e Temi restano comunque attive.</div>' +
+            '<div class="text-xs text-neutral-400">Verifica la connessione per caricare chess.js.</div>' +
             '</div>';
           return;
         }
@@ -1025,7 +1067,6 @@
           });
         });
 
-        // Aggiorna badge turno
         const dot = document.getElementById('turn-dot');
         const txt = document.getElementById('turn-text');
         if (dot && txt) {
@@ -1218,11 +1259,43 @@
       }
 
       /* =====================================================================
-         9. LOGICA PUZZLE (Online Lichess + Fallback Locale senza ripetizioni)
+         9. LOGICA PUZZLE (Pop-up richiudibile + 3 pulsanti)
       ===================================================================== */
+      function hidePuzzlePopup() {
+        const popup = document.getElementById('puzzle-popup');
+        if (popup) popup.classList.add('hidden');
+      }
+
+      function setPuzzleStatus(type, title, desc) {
+        const popup = document.getElementById('puzzle-popup');
+        const t = document.getElementById('puzzle-popup-title');
+        const d = document.getElementById('puzzle-popup-desc');
+        if (!popup || !t || !d) return;
+
+        t.textContent = title || '';
+        d.textContent = desc || '';
+        d.classList.toggle('hidden', !desc);
+        popup.classList.remove('hidden');
+
+        if (type === 'success') {
+          popup.className = 'w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#81b64c]/20 border border-[#81b64c] flex items-start justify-between gap-2 shadow-lg animate-pop';
+          t.className = 'text-xs font-extrabold text-[#a3d96c] leading-tight break-words';
+          d.className = 'text-[11px] sm:text-xs text-[#d6f0b8] leading-snug break-words mt-0.5';
+        } else if (type === 'error') {
+          popup.className = 'w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-red-500/15 border border-red-500/60 flex items-start justify-between gap-2 shadow-lg animate-shake';
+          t.className = 'text-xs font-extrabold text-red-400 leading-tight break-words';
+          d.className = 'text-[11px] sm:text-xs text-red-200 leading-snug break-words mt-0.5';
+        } else {
+          popup.className = 'w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#262421] border border-amber-400/50 flex items-start justify-between gap-2 shadow-lg animate-pop';
+          t.className = 'text-xs font-extrabold text-amber-300 leading-tight break-words';
+          d.className = 'text-[11px] sm:text-xs text-neutral-300 leading-snug break-words mt-0.5';
+        }
+      }
+
       function startPuzzle(subMode, themeName) {
         clearPendingTimers();
         playMode = 'puzzle';
+        puzzleStage = 'board';
         puzzleSubMode = subMode || 'adaptive';
         if (themeName) activeTheme = themeName;
         if (puzzleSubMode === 'survival') survivalLives = 3;
@@ -1303,7 +1376,7 @@
 
         if (puzzleSubMode === 'survival' && survivalLives <= 0) {
           survivalLives = 3;
-          updateSubmodeUI();
+          updateLivesUI();
         }
 
         if (puzzleSubMode === 'theme') {
@@ -1343,6 +1416,7 @@
         legalMoves = [];
         lastMove = null;
         clearArrows();
+        hidePuzzlePopup();
 
         try {
           game = new window.Chess(puzzle.fen);
@@ -1352,15 +1426,7 @@
         }
 
         boardOrientation = game.turn();
-        setSourceBadge(currentPuzzle.source === 'online');
-        setText('puzzle-title', currentPuzzle.title);
-        setText('puzzle-meta', 'Difficoltà ' + currentPuzzle.rating + ' • ' + currentPuzzle.theme);
-        setText('move-history', '—');
-        const deltaEl = document.getElementById('rating-delta');
-        if (deltaEl) deltaEl.classList.add('hidden');
-
-        const turnText = game.turn() === 'w' ? 'Muove il Bianco' : 'Muove il Nero';
-        setPuzzleStatus('neutral', turnText + ' — Trova la mossa migliore', currentPuzzle.desc || 'Trascina o tocca un pezzo.');
+        updateLivesUI();
         renderBoard();
         saveState();
       }
@@ -1376,15 +1442,10 @@
         legalMoves = [];
         lastMove = null;
         clearArrows();
+        hidePuzzlePopup();
 
         game = new window.Chess(currentPuzzle.fen);
         boardOrientation = game.turn();
-        setText('move-history', '—');
-        const deltaEl = document.getElementById('rating-delta');
-        if (deltaEl) deltaEl.classList.add('hidden');
-
-        const turnText = game.turn() === 'w' ? 'Muove il Bianco' : 'Muove il Nero';
-        setPuzzleStatus('neutral', 'Posizione ripristinata', turnText + ' — Riprova!');
         renderBoard();
       }
 
@@ -1409,10 +1470,10 @@
 
         if (hintLevel === 0) {
           hintLevel = 1;
-          setPuzzleStatus('neutral', 'Suggerimento (1/2)', 'Guarda il pezzo sulla casa ' + move.from + '.');
+          setPuzzleStatus('hint', 'Suggerimento (1/2)', 'Guarda il pezzo sulla casa ' + move.from + '.');
         } else {
           drawArrow(move.from, move.to, 'yellow');
-          setPuzzleStatus('neutral', 'Suggerimento (2/2)', 'Muovi da ' + move.from + ' a ' + move.to + '.');
+          setPuzzleStatus('hint', 'Suggerimento (2/2)', 'Muovi da ' + move.from + ' a ' + move.to + '.');
         }
         renderBoard();
       }
@@ -1429,7 +1490,6 @@
         if (isOk) {
           puzzleMoveIndex++;
           hintLevel = 0;
-          setText('move-history', game.history().join(' ') || '—');
 
           if (puzzleMoveIndex < currentPuzzle.moves.length) {
             const reply = currentPuzzle.moves[puzzleMoveIndex];
@@ -1441,7 +1501,6 @@
                 if (rm) {
                   lastMove = { from: rm.from, to: rm.to };
                   puzzleMoveIndex++;
-                  setText('move-history', game.history().join(' ') || '—');
                 }
               } catch (e) {}
               isAnimating = false;
@@ -1449,8 +1508,7 @@
               if (puzzleMoveIndex >= currentPuzzle.moves.length) {
                 finishPuzzle();
               } else {
-                const turnText = game.turn() === 'w' ? 'Muove il Bianco' : 'Muove il Nero';
-                setPuzzleStatus('neutral', turnText + ' — Continua così', 'Trova la mossa successiva.');
+                hidePuzzlePopup();
               }
             }, 340);
           } else {
@@ -1462,14 +1520,14 @@
           isAnimating = true;
           if (puzzleSubMode === 'survival') {
             survivalLives--;
-            updateSubmodeUI();
+            updateLivesUI();
             if (survivalLives <= 0) {
-              setPuzzleStatus('error', 'Vite esaurite', 'Premi "Prossimo" per una nuova sfida 3 Vite.');
+              setPuzzleStatus('error', 'Vite esaurite', 'Premi "Prossimo →" per ricominciare.');
             } else {
               setPuzzleStatus('error', 'Mossa errata', 'Vite rimaste: ' + survivalLives);
             }
           } else {
-            setPuzzleStatus('error', 'Mossa non corretta', 'Riprova oppure usa Suggerimento.');
+            setPuzzleStatus('error', 'Mossa non corretta', 'Riprova oppure tocca Suggerimento.');
           }
           schedule(function () {
             try { game.undo(); } catch (e) {}
@@ -1483,95 +1541,116 @@
       function finishPuzzle() {
         puzzleSolved = true;
         userState.solvedCount++;
-        const deltaEl = document.getElementById('rating-delta');
         if (!puzzleFailed) {
           userState.streak++;
           if (userState.streak > userState.bestStreak) userState.bestStreak = userState.streak;
           const delta = Math.max(6, Math.round(14 + (currentPuzzle.rating - userState.rating) / 60));
           userState.rating += delta;
-          if (deltaEl) {
-            deltaEl.className = 'px-2 py-0.5 rounded-md text-xs font-extrabold bg-[#81b64c]/25 text-[#a3d96c]';
-            deltaEl.textContent = '+' + delta;
-            deltaEl.classList.remove('hidden');
-          }
           setPuzzleStatus('success', 'Puzzle risolto!', 'Ottimo calcolo (+' + delta + ' Rating).');
         } else {
           const delta = -8;
           userState.rating = Math.max(400, userState.rating + delta);
-          if (deltaEl) {
-            deltaEl.className = 'px-2 py-0.5 rounded-md text-xs font-extrabold bg-red-500/20 text-red-400';
-            deltaEl.textContent = String(delta);
-            deltaEl.classList.remove('hidden');
-          }
-          setPuzzleStatus('success', 'Puzzle completato', 'Soluzione trovata.');
+          setPuzzleStatus('success', 'Puzzle completato', 'Soluzione trovata (' + delta + ' Rating).');
         }
         saveState();
       }
 
-      function setPuzzleStatus(type, title, desc) {
-        const box = document.getElementById('puzzle-status-box');
-        const t = document.getElementById('puzzle-status-title');
-        const d = document.getElementById('puzzle-status-desc');
-        if (!box || !t || !d) return;
-        t.textContent = title;
-        d.textContent = desc;
+      /* =====================================================================
+         10. LOGICA LEARN (2-Step: Griglia 2x3 Moduli -> Lezioni Singolo Modulo)
+      ===================================================================== */
+      function hideLearnPopup() {
+        const popup = document.getElementById('learn-popup');
+        if (popup) popup.classList.add('hidden');
+      }
+
+      function setLearnStatus(type, title, desc) {
+        const popup = document.getElementById('learn-popup');
+        const t = document.getElementById('learn-popup-title');
+        const d = document.getElementById('learn-popup-text');
+        if (!popup || !t || !d) return;
+
+        t.textContent = title || '';
+        d.textContent = desc || '';
+        popup.classList.remove('hidden');
+
         if (type === 'success') {
-          box.className = 'rounded-xl p-3.5 bg-[#81b64c]/20 border border-[#81b64c] mb-3 animate-pop';
-          t.className = 'font-bold text-[#a3d96c] text-sm mb-0.5';
+          popup.className = 'w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#81b64c]/20 border border-[#81b64c] flex items-start justify-between gap-2 shadow-lg animate-pop';
+          t.className = 'text-xs font-extrabold text-[#a3d96c] leading-tight truncate';
+          d.className = 'text-[11px] sm:text-xs text-[#d6f0b8] leading-snug break-words mt-0.5';
         } else if (type === 'error') {
-          box.className = 'rounded-xl p-3.5 bg-red-500/15 border border-red-500/60 mb-3 animate-shake';
-          t.className = 'font-bold text-red-400 text-sm mb-0.5';
+          popup.className = 'w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-red-500/15 border border-red-500/60 flex items-start justify-between gap-2 shadow-lg animate-shake';
+          t.className = 'text-xs font-extrabold text-red-400 leading-tight truncate';
+          d.className = 'text-[11px] sm:text-xs text-red-200 leading-snug break-words mt-0.5';
         } else {
-          box.className = 'rounded-xl p-3.5 bg-[#262421] border border-[#3d3935] mb-3';
-          t.className = 'font-bold text-white text-sm mb-0.5';
+          popup.className = 'w-full rounded-xl p-2 sm:p-2.5 mb-2 bg-[#262421] border border-[#45413c] flex items-start justify-between gap-2 shadow-lg animate-pop';
+          t.className = 'text-xs font-extrabold text-white leading-tight truncate';
+          d.className = 'text-[11px] sm:text-xs text-neutral-300 leading-snug break-words mt-0.5';
         }
       }
 
-      /* =====================================================================
-         10. LOGICA LEARN (6 Moduli, 20 Lezioni)
-      ===================================================================== */
       function renderLearn() {
-        const container = document.getElementById('learn-container');
-        if (!container) return;
-        container.innerHTML = '';
+        const gridEl = document.getElementById('learn-modules-grid');
+        const lessonsView = document.getElementById('learn-lessons-view');
+        if (!gridEl || !lessonsView) return;
 
-        LEARN_MODULES.forEach(function (mod) {
+        if (selectedLearnModuleId === null) {
+          gridEl.classList.remove('hidden');
+          lessonsView.classList.add('hidden');
+          gridEl.innerHTML = '';
+
+          LEARN_MODULES.forEach(function (mod) {
+            const doneInMod = mod.lessons.filter(function (l) {
+              return userState.completedLessons.indexOf(l.id) !== -1;
+            }).length;
+            const shortTitle = mod.title.replace(/^Modulo\s+\d+:\s*/i, '');
+            const allDone = doneInMod === mod.lessons.length;
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'text-left bg-[#312e2b] hover:bg-[#383430] border ' +
+              (allDone ? 'border-[#81b64c]/70' : 'border-[#3d3935] hover:border-[#81b64c]') +
+              ' rounded-2xl p-3 sm:p-4 transition shadow-lg flex flex-col justify-between gap-2 active:scale-[0.99]';
+            card.innerHTML = '<div class="flex items-center justify-between gap-1.5 w-full">' +
+              '<span class="px-2 py-0.5 rounded-lg bg-[#262421] text-[10px] font-extrabold text-sky-400">Modulo ' + mod.id + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full bg-[#1d1b19] text-[11px] font-bold ' + (allDone ? 'text-[#a3d96c]' : 'text-[#81b64c]') + '">' + doneInMod + '/' + mod.lessons.length + '</span></div>' +
+              '<div class="text-xs sm:text-sm font-extrabold text-white leading-snug">' + shortTitle + '</div>';
+            card.addEventListener('click', function () {
+              selectedLearnModuleId = mod.id;
+              renderLearn();
+            });
+            gridEl.appendChild(card);
+          });
+        } else {
+          const mod = LEARN_MODULES.find(function (m) { return m.id === selectedLearnModuleId; }) || LEARN_MODULES[0];
           const doneInMod = mod.lessons.filter(function (l) {
             return userState.completedLessons.indexOf(l.id) !== -1;
           }).length;
 
-          const card = document.createElement('div');
-          card.className = 'bg-[#312e2b] rounded-2xl border border-[#3d3935] overflow-hidden';
+          gridEl.classList.add('hidden');
+          lessonsView.classList.remove('hidden');
+          setText('learn-active-module-title', mod.title);
+          setText('learn-active-module-count', doneInMod + '/' + mod.lessons.length);
 
-          const header = document.createElement('div');
-          header.className = 'p-4 bg-[#2a2724] border-b border-[#3d3935] flex items-center justify-between gap-3';
-          header.innerHTML = '<div><h2 class="text-base sm:text-lg font-extrabold text-white">' + mod.title + '</h2>' +
-            '<p class="text-xs text-neutral-400 mt-0.5">' + mod.subtitle + '</p></div>' +
-            '<span class="px-3 py-1 rounded-full bg-[#1d1b19] text-xs font-bold text-[#81b64c] shrink-0">' + doneInMod + '/' + mod.lessons.length + '</span>';
-          card.appendChild(header);
-
-          const list = document.createElement('div');
-          list.className = 'divide-y divide-[#3d3935]';
-
-          mod.lessons.forEach(function (lesson) {
-            const done = userState.completedLessons.indexOf(lesson.id) !== -1;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-[#383430] transition min-h-[56px]';
-            btn.innerHTML = '<div class="flex items-center gap-3 min-w-0">' +
-              '<div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-sm ' +
-              (done ? 'bg-[#81b64c] text-white' : 'bg-[#262421] text-neutral-400 border border-[#3d3935]') + '">' +
-              (done ? '✓' : '▶') + '</div>' +
-              '<div class="min-w-0"><div class="font-bold text-sm text-white truncate">' + lesson.title + '</div>' +
-              '<div class="text-xs text-neutral-400">' + (done ? 'Completata' : 'Da completare') + '</div></div></div>' +
-              '<span class="text-neutral-500 font-bold text-lg">›</span>';
-            btn.addEventListener('click', function () { openLesson(lesson, mod.id); });
-            list.appendChild(btn);
-          });
-
-          card.appendChild(list);
-          container.appendChild(card);
-        });
+          const list = document.getElementById('learn-active-lessons-list');
+          if (list) {
+            list.innerHTML = '';
+            mod.lessons.forEach(function (lesson) {
+              const done = userState.completedLessons.indexOf(lesson.id) !== -1;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'w-full p-3 flex items-center justify-between gap-2.5 text-left rounded-xl bg-[#262421] hover:bg-[#383430] border border-[#3d3935] transition';
+              btn.innerHTML = '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ' +
+                (done ? 'bg-[#81b64c] text-white' : 'bg-[#312e2b] text-neutral-400 border border-[#45413c]') + '">' +
+                (done ? '✓' : '▶') + '</div>' +
+                '<div class="min-w-0"><div class="font-bold text-xs sm:text-sm text-white truncate">' + lesson.title + '</div>' +
+                '<div class="text-[11px] text-neutral-400">' + (done ? 'Completata' : 'Da completare') + '</div></div></div>' +
+                '<span class="text-neutral-500 font-bold text-base">›</span>';
+              btn.addEventListener('click', function () { openLesson(lesson, mod.id); });
+              list.appendChild(btn);
+            });
+          }
+        }
 
         updateStatsUI();
       }
@@ -1579,6 +1658,7 @@
       function openLesson(lesson, moduleId) {
         clearPendingTimers();
         currentLesson = lesson;
+        currentLessonModId = moduleId;
         playMode = 'learn';
         lessonSolved = false;
         selectedSquare = null;
@@ -1586,15 +1666,10 @@
         lastMove = null;
         clearArrows();
 
-        setText('learn-module-badge', 'Modulo ' + moduleId);
-        setText('learn-title', lesson.title);
-        setText('learn-text', lesson.text);
-
         if (chessAvailable()) {
           game = new window.Chess(lesson.fen);
           boardOrientation = game.turn();
-          const turnText = game.turn() === 'w' ? 'Muove il Bianco' : 'Muove il Nero';
-          setLearnStatus('neutral', turnText + ' — Mettilo in pratica', 'Trascina o tocca il pezzo corretto.');
+          setLearnStatus('neutral', lesson.title, lesson.text);
         } else {
           setLearnStatus('neutral', 'Scacchiera in caricamento', 'Riprova quando chess.js è disponibile.');
         }
@@ -1617,31 +1692,12 @@
           setLearnStatus('success', 'Lezione completata!', 'Ottimo lavoro! Progresso salvato.');
         } else {
           isAnimating = true;
-          setLearnStatus('error', 'Quasi! Riprova', 'Usa "Mostra freccia guida" se vuoi un aiuto.');
+          setLearnStatus('error', 'Quasi! Riprova', 'Usa "Freccia" se vuoi un aiuto.');
           schedule(function () {
             try { game.undo(); } catch (e) {}
             isAnimating = false;
             renderBoard();
           }, 360);
-        }
-      }
-
-      function setLearnStatus(type, title, desc) {
-        const box = document.getElementById('learn-status-box');
-        const t = document.getElementById('learn-status-title');
-        const d = document.getElementById('learn-status-desc');
-        if (!box || !t || !d) return;
-        t.textContent = title;
-        d.textContent = desc;
-        if (type === 'success') {
-          box.className = 'rounded-xl p-3 bg-[#81b64c]/20 border border-[#81b64c] animate-pop';
-          t.className = 'font-bold text-[#a3d96c] text-sm mb-0.5';
-        } else if (type === 'error') {
-          box.className = 'rounded-xl p-3 bg-red-500/15 border border-red-500/60 animate-shake';
-          t.className = 'font-bold text-red-400 text-sm mb-0.5';
-        } else {
-          box.className = 'rounded-xl p-3 bg-[#262421] border border-[#3d3935]';
-          t.className = 'font-bold text-white text-sm mb-0.5';
         }
       }
 
@@ -1657,12 +1713,12 @@
           const count = LOCAL_PUZZLES.filter(function (p) { return p.theme === t.name; }).length;
           const card = document.createElement('button');
           card.type = 'button';
-          card.className = 'text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-[#81b64c] rounded-2xl p-5 transition shadow-lg flex flex-col gap-2 active:scale-[0.99]';
+          card.className = 'text-left bg-[#312e2b] hover:bg-[#383430] border border-[#3d3935] hover:border-[#81b64c] rounded-2xl p-3 sm:p-4 transition shadow-lg flex flex-col gap-1 active:scale-[0.99]';
           card.innerHTML = '<div class="flex items-center justify-between gap-2">' +
-            '<span class="inline-block w-3 h-3 rounded-full ' + t.color + '"></span>' +
-            '<span class="text-xs font-bold text-neutral-400">' + count + ' puzzle</span></div>' +
-            '<div class="text-base font-extrabold text-white">' + t.name + '</div>' +
-            '<div class="text-xs text-neutral-400 leading-relaxed">' + t.desc + '</div>';
+            '<span class="inline-block w-2.5 h-2.5 rounded-full ' + t.color + '"></span>' +
+            '<span class="text-[10px] sm:text-xs font-bold text-neutral-400">' + count + ' puzzle</span></div>' +
+            '<div class="text-xs sm:text-sm font-extrabold text-white leading-tight">' + t.name + '</div>' +
+            '<div class="hidden sm:block text-xs text-neutral-400 leading-snug">' + t.desc + '</div>';
           card.addEventListener('click', function () {
             startPuzzle('theme', t.name);
           });
@@ -1681,7 +1737,11 @@
               const target = btn.getAttribute('data-section');
               if (target === 'puzzle') {
                 playMode = 'puzzle';
+                puzzleStage = 'picker';
                 showSection('puzzle');
+              } else if (target === 'learn') {
+                selectedLearnModuleId = null;
+                showSection('learn');
               } else {
                 showSection(target);
               }
@@ -1693,39 +1753,45 @@
           const bLearn = document.getElementById('home-btn-learn');
           const bSurvival = document.getElementById('home-btn-survival');
           const bThemes = document.getElementById('home-btn-themes');
-
           if (bAdaptive) bAdaptive.addEventListener('click', function () { startPuzzle('adaptive'); });
-          if (bLearn) bLearn.addEventListener('click', function () { showSection('learn'); });
+          if (bLearn) bLearn.addEventListener('click', function () { selectedLearnModuleId = null; showSection('learn'); });
           if (bSurvival) bSurvival.addEventListener('click', function () { startPuzzle('survival'); });
           if (bThemes) bThemes.addEventListener('click', function () { showSection('themes'); });
 
-          // Sotto-modalità Puzzle
-          document.querySelectorAll('.submode-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              startPuzzle(btn.getAttribute('data-submode'), activeTheme);
-            });
-          });
+          // I 3 pulsanti del picker Puzzle
+          const pAdaptive = document.getElementById('picker-btn-adaptive');
+          const pTheme = document.getElementById('picker-btn-theme');
+          const pSurvival = document.getElementById('picker-btn-survival');
+          if (pAdaptive) pAdaptive.addEventListener('click', function () { startPuzzle('adaptive'); });
+          if (pTheme) pTheme.addEventListener('click', function () { showSection('themes'); });
+          if (pSurvival) pSurvival.addEventListener('click', function () { startPuzzle('survival'); });
 
-          // Controlli scacchiera e puzzle
-          const btnFlip = document.getElementById('btn-flip');
+          // Controlli Puzzle
+          const btnClosePopup = document.getElementById('btn-close-popup');
           const btnHint = document.getElementById('btn-hint');
           const btnRetry = document.getElementById('btn-retry');
           const btnNext = document.getElementById('btn-next');
-          if (btnFlip) btnFlip.addEventListener('click', function () {
-            boardOrientation = boardOrientation === 'w' ? 'b' : 'w';
-            clearArrows();
-            renderBoard();
-          });
+          if (btnClosePopup) btnClosePopup.addEventListener('click', hidePuzzlePopup);
           if (btnHint) btnHint.addEventListener('click', showHint);
           if (btnRetry) btnRetry.addEventListener('click', retryPuzzle);
           if (btnNext) btnNext.addEventListener('click', loadNextPuzzle);
 
           // Controlli Learn
+          const btnLearnBackModules = document.getElementById('btn-learn-back-modules');
           const btnBackLearn = document.getElementById('btn-back-learn');
+          const btnCloseLearnPopup = document.getElementById('btn-close-learn-popup');
           const btnLearnArrow = document.getElementById('btn-learn-arrow');
           const btnLearnRetry = document.getElementById('btn-learn-retry');
           const btnLearnNext = document.getElementById('btn-learn-next');
-          if (btnBackLearn) btnBackLearn.addEventListener('click', function () { showSection('learn'); });
+          if (btnLearnBackModules) btnLearnBackModules.addEventListener('click', function () {
+            selectedLearnModuleId = null;
+            renderLearn();
+          });
+          if (btnBackLearn) btnBackLearn.addEventListener('click', function () {
+            selectedLearnModuleId = currentLessonModId;
+            showSection('learn');
+          });
+          if (btnCloseLearnPopup) btnCloseLearnPopup.addEventListener('click', hideLearnPopup);
           if (btnLearnArrow) btnLearnArrow.addEventListener('click', function () {
             if (currentLesson) {
               clearArrows();
@@ -1733,7 +1799,7 @@
             }
           });
           if (btnLearnRetry) btnLearnRetry.addEventListener('click', function () {
-            if (currentLesson) openLesson(currentLesson, 1);
+            if (currentLesson) openLesson(currentLesson, currentLessonModId);
           });
           if (btnLearnNext) btnLearnNext.addEventListener('click', function () {
             const all = [];
@@ -1744,6 +1810,7 @@
             if (idx >= 0 && idx + 1 < all.length) {
               openLesson(all[idx + 1].lesson, all[idx + 1].modId);
             } else {
+              selectedLearnModuleId = null;
               showSection('learn');
               showToast('Hai completato tutto il percorso Learn!');
             }
@@ -1763,7 +1830,10 @@
             saveState();
             resetModal.classList.add('hidden');
             showToast('Progressi azzerati');
-            if (currentSection === 'learn') renderLearn();
+            if (currentSection === 'learn') {
+              selectedLearnModuleId = null;
+              renderLearn();
+            }
           });
 
           initBoardEvents();
